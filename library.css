@@ -1,0 +1,793 @@
+
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    
+}
+.headsection{
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+.card {
+    border: 1px solid black;
+    padding: 20px;
+    margin: 10px;
+}
+dialog{
+    padding: 0;
+    
+}
+dialog .wrapper{
+    padding: 16px;
+    
+}
+
+/* Library Card Styles */
+/* Design System Variables */
+:root {
+  --background: hsl(30, 20%, 97%);
+  --foreground: hsl(30, 15%, 10%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(30, 15%, 10%);
+  --primary: hsl(25, 85%, 55%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(30, 15%, 95%);
+  --muted: hsl(30, 15%, 95%);
+  --muted-foreground: hsl(30, 10%, 45%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(30, 13%, 91%);
+  --radius: 0.75rem;
+}
+
+/* Container for all cards */
+.library {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Individual Card */
+.card {
+  position: relative;
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  border-color: hsla(25, 85%, 55%, 0.5);
+}
+
+/* Labels */
+.labelTitle,
+.labelAuthor,
+.labelpages,
+.labelread {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+  margin-top: 1rem;
+}
+
+.labelTitle {
+  margin-top: 0;
+}
+
+/* Content Fields */
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.author {
+  font-size: 1rem;
+  color: var(--card-foreground);
+  margin-bottom: 0.5rem;
+}
+
+.numberofpages {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--card-foreground);
+  margin-bottom: 0.5rem;
+}
+
+/* Read Status Badge */
+.isread {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+}
+
+.isread[data-read="true"] {
+  background-color: hsla(25, 85%, 55%, 0.1);
+  color: var(--primary);
+}
+
+.isread[data-read="false"] {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.isread:hover {
+  opacity: 0.8;
+}
+
+/* Delete Button */
+.deleteBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: hsla(0, 84%, 60%, 0.1);
+  color: var(--destructive);
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card:hover .deleteBtn {
+  opacity: 1;
+}
+
+.deleteBtn:hover {
+  background-color: var(--destructive);
+  color: var(--destructive-foreground);
+}
+
+/* Header Styles */
+.library-header {
+  background-color: hsla(0, 0%, 100%, 0.5);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.library-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.library-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.library-count {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+
+/* Add Book Button */
+.add-book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.add-book-btn:hover {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  transform: translateY(-2px);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 5rem 1rem;
+}
+
+.empty-state-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.empty-state-description {
+  color: var(--muted-foreground);
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  
+  .library-header-content {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: hsl(30, 15%, 8%);
+    --foreground: hsl(30, 10%, 95%);
+    --card: hsl(30, 10%, 10%);
+    --card-foreground: hsl(30, 10%, 95%);
+    --muted: hsl(30, 10%, 15%);
+    --muted-foreground: hsl(30, 10%, 60%);
+    --border: hsl(30, 10%, 20%);
+  }
+  
+  .card {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  }
+  
+  .card:hover {
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* Add Book Dialog Styles */
+
+/* Dialog Element Styling */
+#addbookdialog {
+  border: none;
+  border-radius: 1rem;
+  padding: 0;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  background-color: transparent;
+}
+
+/* Dialog Backdrop */
+#addbookdialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Wrapper Container */
+#addbookdialog .wrapper {
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 1rem;
+  padding: 2rem;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Main Title */
+#addbookdialog .maintitle {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: hsl(30, 15%, 10%);
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+/* Form */
+#bookform {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Form Labels */
+#bookform label.title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(30, 15%, 10%);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Text Inputs */
+#bookform input[type="text"] {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid hsl(30, 13%, 91%);
+  border-radius: 0.75rem;
+  background-color: hsl(30, 20%, 97%);
+  color: hsl(30, 15%, 10%);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+#bookform input[type="text"]:focus {
+  outline: none;
+  border-color: hsl(25, 85%, 55%);
+  box-shadow: 0 0 0 3px hsla(25, 85%, 55%, 0.1);
+}
+
+#bookform input[type="text"]::placeholder {
+  color: hsl(30, 10%, 45%);
+}
+
+/* Checkbox Container */
+#bookform input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+  accent-color: hsl(25, 85%, 55%);
+}
+
+/* Custom Checkbox Styling */
+#bookform label[for="read"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 1rem;
+  background-color: hsla(30, 15%, 95%, 0.5);
+  border-radius: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+#bookform label[for="read"]::after {
+  content: '';
+  flex: 1;
+}
+
+/* Submit Button */
+#bookform button[type="submit"],
+#bookform button:not([type]) {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0.75rem 1.5rem;
+  background-color: hsl(25, 85%, 55%);
+  color: hsl(0, 0%, 100%);
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  margin-top: 0.5rem;
+}
+
+#bookform button[type="submit"]:hover,
+#bookform button:not([type]):hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+#bookform button[type="submit"]:active,
+#bookform button:not([type]):active {
+  transform: translateY(0);
+}
+
+/* Cancel Button */
+#closedialog {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  color: hsl(30, 15%, 10%);
+  border: 2px solid hsl(30, 13%, 91%);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#closedialog:hover {
+  background-color: hsl(30, 15%, 95%);
+  border-color: hsl(30, 13%, 85%);
+}
+
+#closedialog:active {
+  transform: scale(0.98);
+}
+
+/* Input Field Groups */
+#bookform label.title + input[type="text"] {
+  margin-bottom: 0.5rem;
+}
+
+/* Focus States for Accessibility */
+#bookform input:focus,
+#bookform button:focus {
+  outline: 2px solid hsl(25, 85%, 55%);
+  outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Error State (add .error class to inputs) */
+#bookform input.error {
+  border-color: hsl(0, 84%, 60%);
+}
+
+#bookform .error-message {
+  font-size: 0.75rem;
+  color: hsl(0, 84%, 60%);
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Disabled State */
+#bookform button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  #addbookdialog {
+    width: 95%;
+  }
+  
+  #addbookdialog .wrapper {
+    padding: 1.5rem;
+  }
+  
+  #addbookdialog .maintitle {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  #bookform {
+    gap: 1rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  #addbookdialog .wrapper {
+    background-color: hsl(30, 10%, 10%);
+  }
+  
+  #addbookdialog .maintitle {
+    color: hsl(30, 10%, 95%);
+  }
+  
+  #bookform label.title {
+    color: hsl(30, 10%, 95%);
+  }
+  
+  #bookform input[type="text"] {
+    background-color: hsl(30, 10%, 15%);
+    border-color: hsl(30, 10%, 20%);
+    color: hsl(30, 10%, 95%);
+  }
+  
+  #bookform input[type="text"]:focus {
+    border-color: hsl(25, 85%, 55%);
+  }
+  
+  #closedialog {
+    color: hsl(30, 10%, 95%);
+    border-color: hsl(30, 10%, 20%);
+  }
+  
+  #closedialog:hover {
+    background-color: hsl(30, 10%, 15%);
+  }
+  
+  #bookform label[for="read"] {
+    background-color: hsla(30, 10%, 15%, 0.5);
+  }
+}
+
+/* Smooth Opening/Closing */
+#addbookdialog[open] {
+  animation: fadeIn 0.2s ease-out;
+}
+
+#addbookdialog[open] .wrapper {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* Library Header Styles */
+
+/* Main Header Container */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: hsla(0, 0%, 100%, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid hsl(30, 13%, 91%);
+  padding: 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Header Section (Logo + Title) */
+.headsection {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Logo/Icon Styling */
+.headsection img {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.5rem;
+  background: linear-gradient(135deg, hsla(25, 85%, 55%, 0.1), hsla(35, 90%, 60%, 0.1));
+  border-radius: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.headsection img:hover {
+  transform: rotate(5deg) scale(1.05);
+}
+
+/* Library Title */
+.headsection div {
+  font-size: 2rem;
+  font-weight: 700;
+  color: hsl(30, 15%, 10%);
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, hsl(25, 85%, 55%), hsl(35, 90%, 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Add New Book Button */
+#add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  background: linear-gradient(135deg, hsl(25, 85%, 55%), hsl(35, 90%, 60%));
+  color: hsl(0, 0%, 100%);
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+#add::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+#add:hover::before {
+  left: 100%;
+}
+
+#add:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+#add:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Book Count Section */
+.showNumberBooks {
+  padding: 1rem 2rem;
+  background: linear-gradient(to right, hsla(25, 85%, 55%, 0.05), transparent);
+  border-left: 4px solid hsl(25, 85%, 55%);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: hsl(30, 10%, 45%);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* Alternative Book Count Style (Centered) */
+.showNumberBooks.centered {
+  text-align: center;
+  border-left: none;
+  border-bottom: 2px solid hsl(30, 13%, 91%);
+  background: linear-gradient(to bottom, hsla(30, 15%, 95%, 0.5), transparent);
+  padding: 1.25rem 2rem;
+}
+
+/* Book Count Number Emphasis */
+.showNumberBooks::first-letter {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: hsl(25, 85%, 55%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .headsection {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  
+  .headsection div {
+    font-size: 1.5rem;
+  }
+  
+  .headsection img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  
+  #add {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+  }
+  
+  .showNumberBooks {
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 1rem;
+  }
+  
+  .headsection div {
+    font-size: 1.25rem;
+  }
+  
+  .headsection img {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  #add {
+    font-size: 0.875rem;
+    padding: 0.625rem 1.25rem;
+  }
+  
+  .showNumberBooks {
+    padding: 0.875rem 1rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .header {
+    background-color: hsla(30, 10%, 10%, 0.8);
+    border-bottom-color: hsl(30, 10%, 20%);
+  }
+  
+  .headsection div {
+    color: hsl(30, 10%, 95%);
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .headsection img {
+    background: linear-gradient(135deg, hsla(25, 85%, 55%, 0.2), hsla(35, 90%, 60%, 0.2));
+  }
+  
+  .showNumberBooks {
+    background: linear-gradient(to right, hsla(25, 85%, 55%, 0.1), transparent);
+    color: hsl(30, 10%, 60%);
+  }
+  
+  .showNumberBooks.centered {
+    border-bottom-color: hsl(30, 10%, 20%);
+    background: linear-gradient(to bottom, hsla(30, 10%, 15%, 0.5), transparent);
+  }
+}
+
+/* Accessibility Focus States */
+#add:focus-visible {
+  outline: 2px solid hsl(25, 85%, 55%);
+  outline-offset: 2px;
+}
+
+/* Loading State for Button */
+#add.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+#add.loading::after {
+  content: '';
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid hsl(0, 0%, 100%);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-left: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth Scroll Padding for Sticky Header */
+html {
+  scroll-padding-top: 6rem;
+}
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="library.css">
+    
+    <title>Library App</title>
+</head>
+<body>
+    <div class="mainContainer">
+        <div class="header">
+            <div class="headsection">
+                <img src="Assets/newsstand.svg" alt="newsstand">
+                <div>My LIbrary</div>   
+            </div>
+            <button  id="add">+ Add New Book</button>
+        </div>
+        <div class="showNumberBooks" id="numberofbooks"></div>
+        <div class="library"></div>
+        <dialog id="addbookdialog">
+            <div class="wrapper">
+                <div class="maintitle">Add New Book</div>
+            <form action="" id="bookform">
+                <label for="title" class="title">Enter the Title</label>
+                <input type="text" id="title" name="title">
+                <label for="author" class="title">Enter the Author</label>
+                <input type="text" id="author" name="author">
+                <label for="numberOfPges" class="title">Enter the Number of Pages</label>
+                <input type="text" id="numberOfPgaes" name="numberOfPages">
+                <label for="read" class="title">Have you read the book</label>
+                <input type="checkbox" id="read" name="read">
+                <button>submit</button>
+                <button type="button" id="closedialog">cancel</button>
+            </form>
+
+            </div>
+            
+        </dialog>
+    </div>
+    <script src="library.js" defer></script>
+</body>
+</html>
